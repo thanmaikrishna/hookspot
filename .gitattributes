@@ -1,0 +1,4 @@
+# Keep line endings the same on every computer, so formatting checks pass on Windows too.
+* text=auto eol=lf
+*.png binary
+*.woff2 binary

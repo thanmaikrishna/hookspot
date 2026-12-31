@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>HookSpot</title>
+    <meta
+      name="description"
+      content="HookSpot gives you a second opinion on a suspicious message, caller or request, and shows what to do next."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ccccff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="HookSpot: see the hook? Skip the bite." />
+    <meta
+      property="og:description"
+      content="A free scam-awareness tool for messages, callers and requests."
+    />
+    <meta name="twitter:card" content="summary" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%9F%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <noscript
+      ><p class="noscript">
+        HookSpot needs JavaScript to run. Please turn it on in your browser settings.
+      </p></noscript
+    >
+    <main id="content" tabindex="-1">
+      <h1>HookSpot</h1>
+      <p class="tag">See the hook? Skip the bite.</p>
+      <p>
+        <b>For everyone:</b> You don’t need any technical knowledge. If you’re curious about the AI,
+        open the “How it works” tab.
+      </p>
+      <p>
+        <b>Why this exists:</b> scam messages can trick people into losing money or revealing
+        passwords. HookSpot gives you a quick second opinion before you click or reply.
+      </p>
+      <p>
+        1. Paste a message, or try an example. 2. Read the result. 3. Check how it tries to trick
+        you.
+      </p>
+      <div>
+        <button data-x="URGENT! You have won a cash prize. Call now to claim your free reward">
+          Try a scam example</button
+        ><button data-x="Hey, are we still meeting for lunch today?">Try a normal example</button
+        ><button id="other-language">Try another language</button><button data-x="">Clear</button>
+      </div>
+      <textarea id="msg" aria-label="Message to check">
+Congratulations! You won a free prize. Click now to claim</textarea>
+      <div id="verdict" aria-live="polite"></div>
+      <!-- Hidden score bar: it only stores the wording model's score for the gauge and the Overall card. -->
+      <div class="bar"><div id="fill"></div></div>
+      <p id="advice"></p>
+      <button id="copy">Copy result to share</button>
+      <div class="box">
+        <h2>Unknown number? Check the sender</h2>
+        <p>
+          This works for an SMS, a phone call, a chat message or an email. Answer what you know.
+          Nothing you enter leaves your device.
+        </p>
+        <label for="from"><b>Number, sender ID or email address</b> (optional)</label>
+        <input
+          id="from"
+          autocomplete="off"
+          placeholder="For example +91 98765 43210, VM-HDFCBK or help@example.com"
+        />
+        <label for="how"><b>How did they contact you?</b></label>
+        <select id="how">
+          <option value="sms">SMS</option>
+          <option value="call">Phone call</option>
+          <option value="chat">WhatsApp or Telegram</option>
+          <option value="mail">Email</option>
+        </select>
+        <p><b>Tick everything that is true:</b></p>
+        <p>
+          <label><input type="checkbox" id="c0" /> I did not expect this contact</label><br /><label
+            ><input type="checkbox" id="c1" /> It claims to be a bank, company, courier, police or
+            government office</label
+          ><br /><label
+            ><input type="checkbox" id="c2" /> It asks for money, an OTP, a PIN or an app
+            install</label
+          ><br /><label><input type="checkbox" id="c3" /> It rushes or threatens me</label
+          ><br /><label><input type="checkbox" id="c4" /> It asks me to keep this secret</label
+          ><br /><label
+            ><input type="checkbox" id="c5" /> It asks me to stay on the call or video</label
+          >
+        </p>
+        <button id="check">Check sender</button>
+        <div id="risk" aria-live="polite"></div>
+      </div>
+      <div class="box">
+        <b>Lost money or shared your bank details?</b>
+        <p>
+          In India, call <a href="tel:1930">1930</a> or report it at cybercrime.gov.in, and contact
+          your bank immediately. If you haven’t lost money, report suspicious messages through
+          Chakshu at sancharsaathi.gov.in.
+        </p>
+      </div>
+      <div class="box">
+        <b>Your privacy</b>
+        <p>
+          Messages are checked on your device and are not sent to a server. The messages you paste
+          are not saved.
+        </p>
+      </div>
+      <p>Words we noticed (red: more common in spam, green: more common in normal messages):</p>
+      <div id="words"></div>
+
+      <details>
+        <summary>Why this model? Compare it live (for technical users)</summary>
+        <p>
+          Tests Naive Bayes against logistic regression on the same 5 data splits, at a 50%
+          threshold.
+        </p>
+        <button id="cmp">Run comparison</button>
+        <div id="out" aria-live="polite"></div>
+      </details>
+      <details>
+        <summary>How well does it work? (for technical users)</summary>
+        <p>
+          Data: SMS Spam Collection (Almeida and Hidalgo), UCI Machine Learning Repository, CC BY
+          4.0. Duplicates removed.
+        </p>
+        <p id="metrics"></p>
+      </details>
+    </main>
+    <footer class="foot">
+      HookSpot is an awareness tool. It does not replace advice from your bank or the
+      authorities.<br />Training data: SMS Spam Collection (Almeida and Hidalgo), UCI Machine
+      Learning Repository, licensed CC BY 4.0.
+    </footer>
+
+    <script src="js/data/sms-dataset.js"></script>
+    <script src="js/data/guide-topics.js"></script>
+    <script src="js/core/model.js"></script>
+    <script src="js/core/rules.js"></script>
+    <script src="js/core/i18n.js"></script>
+    <script src="js/core/guide.js"></script>
+    <script src="js/ui/helpers.js"></script>
+    <script src="js/ui/check-message/checker.js"></script>
+    <script src="js/ui/check-sender/sender.js"></script>
+    <script src="js/ui/before-you-act.js"></script>
+    <script src="js/ui/emergency.js"></script>
+    <script src="js/ui/layout/tabs.js"></script>
+    <script src="js/ui/check-message/preview.js"></script>
+    <script src="js/ui/check-message/trick-steps.js"></script>
+    <script src="js/ui/check-message/link-card.js"></script>
+    <script src="js/ui/check-message/overall-card.js"></script>
+    <script src="js/ui/guide-bot.js"></script>
+    <script src="js/ui/mascot.js"></script>
+    <script src="js/ui/check-sender/report.js"></script>
+    <script src="js/ui/help.js"></script>
+    <script src="js/ui/games/bait-run.js"></script>
+    <script src="js/ui/games/door-guard.js"></script>
+    <script src="js/ui/games/reef-post.js"></script>
+    <script src="js/ui/games/games.js"></script>
+    <script src="js/ui/check-message/effects.js"></script>
+    <script src="js/ui/how-it-works.js"></script>
+    <script src="js/ui/layout/columns.js"></script>
+  </body>
+</html>

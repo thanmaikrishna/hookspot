@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+.DS_Store
+
+# Your own test messages stay on your computer.
+scripts/my_messages.csv
+scripts/screenshots/

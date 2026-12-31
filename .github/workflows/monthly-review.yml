@@ -1,0 +1,20 @@
+# Opens a reminder issue on the 1st of every month.
+# It does not change the app or read any messages.
+name: Monthly scam-pattern review
+on:
+  schedule:
+    - cron: "0 4 1 * *"
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create reminder issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Monthly review: new scam patterns" \
+            --body "Follow UPDATING.md: check official advisories, add any new warning rules, re-run the tests, then close this issue."
